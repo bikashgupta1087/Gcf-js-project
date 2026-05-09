@@ -1,0 +1,621 @@
+/*
+ * style.css
+ * hand-crafted styles — nothing auto-generated here (:
+ * warm, organic, a little imperfect on purpose.
+ */
+
+/* ── Color Palette ── */
+/* chose these colors by hand. the warm off-white 
+   and muted tones feel approachable, not corporate. */
+:root {
+    --bg: #faf8f5;
+    --bg-subtle: #f2eeea;
+    --card-bg: #ffffff;
+    --card-shadow: 0 1px 3px rgba(140, 120, 100, 0.08), 
+                   0 4px 14px rgba(140, 120, 100, 0.05);
+    --card-shadow-hover: 0 2px 8px rgba(140, 120, 100, 0.12),
+                         0 8px 24px rgba(140, 120, 100, 0.08);
+    --text: #2c2926;
+    --text-soft: #6b635a;
+    --text-muted: #9e958b;
+    --accent: #d97756;           /* warm terracotta */
+    --accent-light: #f4ddd4;
+    --income: #5a9e6f;           /* earthy green */
+    --income-light: #dceee2;
+    --expense: #c45c5c;          /* soft red */
+    --expense-light: #f3dada;
+    --border: #e8e3dd;
+    --border-focus: #c4b8aa;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-display: 'DM Serif Display', Georgia, serif;
+    --transition: 0.25s ease;
+}
+
+/* ── Dark Mode ── */
+/* dark mode but make it cozy, not "hacker terminal" */
+[data-theme="dark"] {
+    --bg: #1a1816;
+    --bg-subtle: #232019;
+    --card-bg: #252220;
+    --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.2),
+                   0 4px 14px rgba(0, 0, 0, 0.15);
+    --card-shadow-hover: 0 2px 8px rgba(0, 0, 0, 0.25),
+                         0 8px 24px rgba(0, 0, 0, 0.2);
+    --text: #ede8e2;
+    --text-soft: #a89f94;
+    --text-muted: #7a7269;
+    --accent: #e08a6d;
+    --accent-light: #3d2a22;
+    --income: #6fb882;
+    --income-light: #1e3025;
+    --expense: #d06a6a;
+    --expense-light: #35201f;
+    --border: #3a3532;
+    --border-focus: #5a524a;
+}
+
+/* ── Reset & Base ── */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.6;
+    transition: background-color var(--transition), color var(--transition);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ── Navbar ── */
+.navbar {
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+    background: rgba(250, 248, 245, 0.85);
+    transition: background var(--transition);
+}
+
+[data-theme="dark"] .navbar {
+    background: rgba(26, 24, 22, 0.85);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.2rem;
+    color: var(--text);
+    letter-spacing: -0.02em;
+}
+
+.logo-icon {
+    font-size: 1.5rem;
+    /* a little wobble animation — feels alive */
+    animation: wobble 4s ease-in-out infinite;
+}
+
+@keyframes wobble {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(8deg); }
+    75% { transform: rotate(-8deg); }
+}
+
+.logo strong {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.greeting {
+    color: var(--text-soft);
+    font-size: 0.9rem;
+}
+
+#theme-btn {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    padding: 7px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    color: var(--text-soft);
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all var(--transition);
+}
+
+#theme-btn:hover {
+    background: var(--border);
+    transform: translateY(-1px);
+}
+
+.theme-icon {
+    font-size: 1rem;
+}
+
+/* ── Dashboard Layout ── */
+.dashboard-container {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 32px 24px 60px;
+}
+
+.page-header {
+    margin-bottom: 28px;
+}
+
+.page-header h1 {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    /* intentionally lowercase — feels casual */
+}
+
+.subtitle {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    margin-top: 4px;
+}
+
+/* ── Cards ── */
+/* slightly different border-radius values on purpose. 
+   perfect symmetry screams "template". */
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    margin-bottom: 18px;
+    box-shadow: var(--card-shadow);
+    transition: box-shadow var(--transition), transform var(--transition), 
+                background var(--transition), border-color var(--transition);
+}
+
+.card:hover {
+    box-shadow: var(--card-shadow-hover);
+    transform: translateY(-2px);
+}
+
+.card h3 {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-soft);
+    margin-bottom: 4px;
+    letter-spacing: -0.01em;
+}
+
+/* ── Summary Grid ── */
+.summary-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.card-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.card-emoji {
+    font-size: 1.3rem;
+}
+
+.card-note {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.balance-card {
+    border-left: 4px solid var(--accent);
+    border-top: none;
+}
+
+.balance-card h1 {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 400;
+    color: var(--text);
+}
+
+.income-card {
+    border-left: 4px solid var(--income);
+    border-top: none;
+    background: var(--income-light);
+}
+
+.income-card h2 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--income);
+}
+
+.income-card h3 { color: var(--income); }
+
+.expense-card {
+    border-left: 4px solid var(--expense);
+    border-top: none;
+    background: var(--expense-light);
+}
+
+.expense-card h2 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--expense);
+}
+
+.expense-card h3 { color: var(--expense); }
+
+/* ── Main Content Grid ── */
+.main-content-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 20px;
+}
+
+/* ── Form Styles ── */
+.form-card h3 {
+    font-size: 1.05rem;
+    color: var(--text);
+    margin-bottom: 2px;
+}
+
+.form-hint {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-bottom: 18px;
+}
+
+.form-row {
+    display: flex;
+    gap: 12px;
+}
+
+.form-group {
+    margin-bottom: 14px;
+}
+
+.form-group-half {
+    flex: 1;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 0.82rem;
+    color: var(--text-soft);
+    font-weight: 500;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 0.92rem;
+    transition: border-color var(--transition), box-shadow var(--transition);
+    outline: none;
+}
+
+input:focus, select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-light);
+}
+
+input::placeholder {
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+/* ── Income/Expense Toggle ── */
+.type-toggle {
+    display: flex;
+    gap: 0;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    border: 1.5px solid var(--border);
+}
+
+.toggle-btn {
+    flex: 1;
+    padding: 9px 10px;
+    border: none;
+    background: var(--bg);
+    color: var(--text-muted);
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition);
+}
+
+.toggle-btn.active[data-type="income"] {
+    background: var(--income);
+    color: white;
+}
+
+.toggle-btn.active[data-type="expense"] {
+    background: var(--expense);
+    color: white;
+}
+
+.toggle-btn:hover:not(.active) {
+    background: var(--border);
+}
+
+/* ── Submit Button ── */
+.add-btn {
+    width: 100%;
+    padding: 12px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    transition: all var(--transition);
+    margin-top: 4px;
+}
+
+.add-btn:hover {
+    background: #c4684b;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(217, 119, 86, 0.3);
+}
+
+.add-btn:active {
+    transform: translateY(0);
+}
+
+/* ── Transaction History ── */
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.item-count {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    background: var(--bg-subtle);
+    padding: 3px 10px;
+    border-radius: 12px;
+}
+
+.list {
+    list-style-type: none;
+    padding: 0;
+}
+
+.list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px 12px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 6px;
+    background: var(--bg);
+    border: 1px solid transparent;
+    transition: all var(--transition);
+    /* stagger-in animation */
+    animation: slideIn 0.3s ease backwards;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.list li:hover {
+    border-color: var(--border);
+    background: var(--card-bg);
+}
+
+.list li .tx-desc {
+    font-size: 0.9rem;
+    color: var(--text);
+    flex: 1;
+}
+
+.list li .tx-category {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-left: 8px;
+}
+
+.list li .tx-amount {
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin: 0 10px;
+}
+
+.list li .tx-amount.positive { color: var(--income); }
+.list li .tx-amount.negative { color: var(--expense); }
+
+.list li .delete-btn {
+    cursor: pointer;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all var(--transition);
+    flex-shrink: 0;
+}
+
+.list li .delete-btn:hover {
+    background: var(--expense-light);
+    color: var(--expense);
+}
+
+.empty-state {
+    text-align: center;
+    padding: 28px 16px;
+    color: var(--text-muted);
+    font-style: italic;
+    font-size: 0.88rem;
+    line-height: 1.5;
+}
+
+/* ── Chart ── */
+.chart-card h3 {
+    font-size: 1.05rem;
+    color: var(--text);
+}
+
+.chart-hint {
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    margin-bottom: 16px;
+}
+
+.chart-container {
+    min-height: 280px;
+    position: relative;
+}
+
+.chart-empty {
+    text-align: center;
+    padding: 20px;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-style: italic;
+}
+
+/* ── Tip Card ── */
+.tip-card {
+    background: var(--accent-light);
+    border-color: transparent;
+}
+
+.tip-card h3 {
+    color: var(--accent);
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+}
+
+.tip-card p {
+    font-size: 0.88rem;
+    color: var(--text-soft);
+    line-height: 1.55;
+}
+
+/* ── Footer ── */
+.site-footer {
+    text-align: center;
+    padding: 32px 20px 28px;
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+.footer-sub {
+    font-size: 0.78rem;
+    margin-top: 4px;
+    color: var(--text-muted);
+    opacity: 0.7;
+}
+
+/* ── Responsive ── */
+@media (max-width: 840px) {
+    .main-content-grid {
+        grid-template-columns: 1fr;
+    }
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+    .page-header h1 {
+        font-size: 1.5rem;
+    }
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+    .greeting {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar {
+        padding: 12px 4%;
+    }
+    .dashboard-container {
+        padding: 20px 14px 40px;
+    }
+    .card {
+        padding: 16px;
+    }
+}
+
+/* ── Scrollbar (small touch) ── */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+}
+
+/* ── Selection color ── */
+::selection {
+    background: var(--accent-light);
+    color: var(--accent);
+}

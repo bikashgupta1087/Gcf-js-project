@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>my little finance tracker ✿</title>
+    <meta name="description" content="A simple, hand-crafted finance tracker to keep your spending in check.">
+
+    <!-- Fonts that feel hand-picked, not default -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=DM+Serif+Display&display=swap"
+        rel="stylesheet">
+
+    <!-- Chart.js for the visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Top Navigation -->
+    <header class="navbar" id="main-nav">
+        <div class="logo">
+            <span class="logo-icon">◐</span>
+            <span>finance<strong>tracker</strong></span>
+        </div>
+        <div class="nav-right">
+            <span class="greeting" id="greeting-text">hey there 👋</span>
+            <button id="theme-btn" title="Toggle dark mode">
+                <span class="theme-icon">🌙</span>
+                <span class="theme-label">dark mode</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+
+        <!-- Friendly little header -->
+        <div class="page-header">
+            <h1 id="page-title">here's your money stuff</h1>
+            <p class="subtitle" id="page-subtitle">a quick look at where things stand today.</p>
+        </div>
+
+        <!-- Summary Section: Balance, Income, Expense -->
+        <section class="summary-grid" id="summary-section">
+            <div class="card balance-card" id="balance-card">
+                <div class="card-label">
+                    <span class="card-emoji">💰</span>
+                    <h3>what you've got</h3>
+                </div>
+                <h1 id="total-balance">$0.00</h1>
+                <p class="card-note">total balance</p>
+            </div>
+            <div class="card income-card" id="income-card">
+                <div class="card-label">
+                    <span class="card-emoji">📈</span>
+                    <h3>money in</h3>
+                </div>
+                <h2 id="total-income">$0.00</h2>
+                <p class="card-note">total income</p>
+            </div>
+            <div class="card expense-card" id="expense-card">
+                <div class="card-label">
+                    <span class="card-emoji">🛒</span>
+                    <h3>money out</h3>
+                </div>
+                <h2 id="total-expense">$0.00</h2>
+                <p class="card-note">total expenses</p>
+            </div>
+        </section>
+
+        <!-- Main Dashboard Content -->
+        <div class="main-content-grid">
+
+            <!-- Left Side: Add Transaction & History -->
+            <div class="left-col">
+                <div class="card form-card" id="add-transaction-card">
+                    <h3>add something new ✏️</h3>
+                    <p class="form-hint">bought coffee? got paid? jot it down.</p>
+                    <form id="transaction-form">
+                        <div class="form-group">
+                            <label for="desc">what was it?</label>
+                            <input type="text" id="desc" placeholder="morning coffee, freelance gig..." required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group form-group-half">
+                                <label for="amount">how much?</label>
+                                <input type="number" id="amount" placeholder="42.50" required>
+                            </div>
+                            <div class="form-group form-group-half">
+                                <label for="type-toggle">in or out?</label>
+                                <div class="type-toggle" id="type-toggle-group">
+                                    <button type="button" class="toggle-btn active" id="toggle-income"
+                                        data-type="income">+ income</button>
+                                    <button type="button" class="toggle-btn" id="toggle-expense" data-type="expense">−
+                                        expense</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="category">category</label>
+                            <select id="category">
+                                <option value="Salary">💼 salary</option>
+                                <option value="Food">🍕 food & drinks</option>
+                                <option value="Rent">🏠 rent & bills</option>
+                                <option value="Transport">🚌 getting around</option>
+                                <option value="Other">✨ other stuff</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="add-btn" id="submit-btn">
+                            add it →
+                        </button>
+                    </form>
+                </div>
+
+                <div class="card history-card" id="history-card">
+                    <div class="history-header">
+                        <h3>recent stuff 📋</h3>
+                        <span class="item-count" id="item-count">0 items</span>
+                    </div>
+                    <ul id="transaction-list" class="list">
+                        <!-- Transactions injected here -->
+                    </ul>
+                    <p class="empty-state" id="empty-state">nothing here yet — add your first transaction above!</p>
+                </div>
+            </div>
+
+            <!-- Right Side: Chart Visualization -->
+            <div class="right-col">
+                <div class="card chart-card" id="chart-card">
+                    <h3>where's it going? 📊</h3>
+                    <p class="chart-hint">your expense breakdown by category</p>
+                    <div class="chart-container">
+                        <canvas id="expenseChart"></canvas>
+                    </div>
+                    <p class="chart-empty" id="chart-empty">start adding expenses to see your chart light up ✨</p>
+                </div>
+
+                <!-- A little motivational card, feels personal -->
+                <div class="card tip-card" id="tip-card">
+                    <h3>💡 quick tip</h3>
+                    <p id="tip-text">tracking small purchases is the secret. those $4 coffees add up faster than you
+                        think.</p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer with a human touch -->
+    <footer class="site-footer" id="site-footer">
+        <p>built with care (and too much coffee) ☕</p>
+        <p class="footer-sub">yaha possible hai!!</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
